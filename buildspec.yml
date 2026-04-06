@@ -1,0 +1,27 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20  # Use the same modern LTS version
+    commands:
+      - echo "Installing dependencies..."
+      - npm ci
+  pre_build:
+    commands:
+      - echo "Running unit tests..."
+      - npm run test # Use the test script from package.json
+  build:
+    commands:
+      - echo "Build started on `date`"
+      - echo "Compiling the Vite application..."
+      - npm run build
+  post_build:
+    commands:
+      - echo "Build completed on `date`"
+
+artifacts:
+  # Vite builds to the 'dist' directory by default
+  base-directory: 'dist'
+  files:
+    - '**/*'
